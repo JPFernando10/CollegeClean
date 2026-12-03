@@ -1239,3 +1239,116 @@ p { line-height: 1.7; }
   h1 { font-size: 1.75rem; }
   .btn { padding: 11px 20px; font-size: 0.88rem; }
 }
+
+/* =====================================================
+   DEC 2026 UPDATE: prices, WhatsApp, trust signals
+   ===================================================== */
+.hero__price {
+  margin-top: 18px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.hero__price strong { font-size: 1.25rem; color: var(--accent); }
+
+.btn svg { flex-shrink: 0; }
+
+.google-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 8px 14px;
+  background: var(--white);
+  color: var(--body-text);
+  border-radius: var(--radius-pill);
+  font-size: 0.88rem;
+  box-shadow: var(--shadow-sm);
+}
+.google-badge__g {
+  width: 22px; height: 22px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  background: #4285F4; color: #fff;
+  font-weight: 800; font-size: 0.8rem;
+}
+.google-badge__stars { color: #FBBC05; letter-spacing: 1px; }
+
+.coverage-line {
+  max-width: 760px;
+  margin: 28px auto 0;
+  padding: 0 24px;
+  text-align: center;
+  font-size: 0.95rem;
+  opacity: 0.8;
+}
+
+.services-cards-grid--4 { grid-template-columns: repeat(4, 1fr); }
+.service-card { display: flex; flex-direction: column; }
+.service-card > p:first-of-type { flex-grow: 1; }
+.service-card__price {
+  margin-top: 16px;
+  font-size: 0.95rem !important;
+  opacity: 1 !important;
+  color: var(--navy);
+}
+.service-card__price strong { font-size: 1.35rem; }
+.service-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--blue);
+  text-decoration: none;
+}
+.service-card__link:hover { text-decoration: underline; }
+
+.price-note {
+  max-width: 640px;
+  margin: 24px auto 0;
+  text-align: center;
+  font-size: 0.82rem;
+  opacity: 0.6;
+}
+
+.agents-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 28px;
+  max-width: 720px;
+  margin: 0 auto 36px;
+  text-align: left;
+}
+.agents-list li { display: flex; align-items: flex-start; gap: 10px; font-weight: 600; }
+.agents-list svg { color: var(--accent); margin-top: 3px; }
+
+.wa-float {
+  position: fixed;
+  right: 20px; bottom: 20px;
+  width: 58px; height: 58px;
+  border-radius: 50%;
+  background: #25D366;
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+  z-index: 999;
+  transition: transform var(--transition);
+}
+.wa-float:hover { transform: scale(1.08); }
+
+@media (max-width: 1024px) {
+  .services-cards-grid--4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .services-cards-grid--4 { grid-template-columns: 1fr; }
+  .agents-list { grid-template-columns: 1fr; }
+  .hero__price strong { font-size: 1.1rem; }
+}
+.services-cards-grid--5 { grid-template-columns: repeat(5, 1fr); gap: 18px; }
+.service-card--small { padding: 26px 22px; }
+.service-card--small h3 { font-size: 1.1rem; }
+@media (max-width: 1024px) { .services-cards-grid--5 { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 768px)  { .services-cards-grid--5 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px)  { .services-cards-grid--5 { grid-template-columns: 1fr; } }
