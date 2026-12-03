@@ -1380,3 +1380,5 @@ p { line-height: 1.7; }
 /* Instagram */
 .ig-link { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--blue); text-decoration: none; }
 .ig-link:hover { text-decoration: underline; }
+a.google-badge { text-decoration: none; transition: transform var(--transition); }
+a.google-badge:hover { transform: translateY(-2px); }
