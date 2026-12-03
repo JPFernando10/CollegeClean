@@ -1353,3 +1353,30 @@ p { line-height: 1.7; }
 @media (max-width: 768px)  { .services-cards-grid--5 { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 480px)  { .services-cards-grid--5 { grid-template-columns: 1fr; } }
 .hero__img[src*="Team_Hero"] { object-position: 50% 20%; }
+
+/* Brand colours (match logo, cards and invoices) */
+:root { --navy:#0B1740; --blue:#4A74FF; --periwinkle:#EEF2FF; --accent:#9DB4FF; }
+.btn--primary:hover { background:#3460F0; border-color:#3460F0; }
+
+/* Policy pages */
+.prose { max-width: 760px; }
+.prose h2 { font-size: 1.4rem; margin: 36px 0 12px; }
+.prose p, .prose li { font-size: 0.98rem; line-height: 1.7; opacity: 0.88; }
+.prose p { margin-bottom: 12px; }
+.prose ul { padding-left: 20px; margin-bottom: 12px; }
+.prose li { margin-bottom: 6px; }
+.prose a { color: var(--blue); font-weight: 600; }
+.prose__updated { font-size: 0.85rem !important; opacity: 0.6 !important; }
+
+/* Areas */
+.area-block { padding: 40px 0; border-bottom: 1px solid var(--periwinkle); }
+.area-block:last-of-type { border-bottom: none; }
+.area-block h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 6px 0 14px; }
+.area-block p { opacity: 0.85; margin-bottom: 12px; }
+.area-block__towns { font-size: 0.95rem; }
+.area-block .btn { margin-top: 8px; }
+.coverage-line a, .price-note a { color: var(--blue); font-weight: 700; }
+
+/* Instagram */
+.ig-link { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--blue); text-decoration: none; }
+.ig-link:hover { text-decoration: underline; }
