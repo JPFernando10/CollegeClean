@@ -1352,4 +1352,4 @@ p { line-height: 1.7; }
 @media (max-width: 1024px) { .services-cards-grid--5 { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 768px)  { .services-cards-grid--5 { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 480px)  { .services-cards-grid--5 { grid-template-columns: 1fr; } }
-.hero__img[src*="Josh_Hero"] { object-position: 50% 15%; }
+.hero__img[src*="Team_Hero"] { object-position: 50% 20%; }
