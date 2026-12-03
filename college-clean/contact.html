@@ -79,11 +79,9 @@
           <span class="label">Your Details</span>
           <h2 id="contact-heading" style="margin-bottom:28px;">Tell us about the job</h2>
 
-          <!--
-            Form action uses mailto: for simplicity — no backend required.
-            Replace with a backend endpoint or form service (e.g. Formspree, Netlify Forms) for production use.
-          -->
-          <form action="mailto:info@collegeclean.uk" method="post" enctype="text/plain" novalidate>
+          <form id="enquiry-form" novalidate>
+            <!-- Spam trap: hidden from people, bots fill it in -->
+            <div style="position:absolute;left:-9999px;" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
               <div class="form-group">
@@ -103,7 +101,18 @@
 
             <div class="form-group">
               <label class="form-label" for="phone">Phone Number</label>
-              <input class="form-input" type="tel" id="phone" name="phone" placeholder="07700 000000" autocomplete="tel" />
+              <input class="form-input" type="tel" id="phone" name="phone" placeholder="07700 000000" autocomplete="tel" required />
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+              <div class="form-group">
+                <label class="form-label" for="postcode">Property Postcode</label>
+                <input class="form-input" type="text" id="postcode" name="postcode" placeholder="N7 6PA" autocomplete="postal-code" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="preferred-date">Date Needed</label>
+                <input class="form-input" type="date" id="preferred-date" name="preferred_date" />
+              </div>
             </div>
 
             <div class="form-group">
@@ -111,12 +120,12 @@
               <div style="position:relative;">
                 <select class="form-select" id="property-type" name="property_type" required>
                   <option value="" disabled selected>Select a service…</option>
-                  <option value="student-house">Student House</option>
-                  <option value="end-of-tenancy">End of Tenancy Clean</option>
-                  <option value="move-in">Move-In Clean</option>
-                  <option value="office-commercial">Office / Commercial</option>
-                  <option value="oven-carpet">Oven &amp; Carpet Add-on</option>
-                  <option value="other">Other</option>
+                  <option value="End of Tenancy Clean">End of Tenancy Clean</option>
+                  <option value="Move-In Clean">Move-In Clean</option>
+                  <option value="Carpet / Oven Clean">Carpet / Oven Clean</option>
+                  <option value="After-Builders Clean">After-Builders Clean</option>
+                  <option value="Property Maintenance">Property Maintenance</option>
+                  <option value="Other">Other</option>
                 </select>
                 <!-- Custom chevron -->
                 <svg style="position:absolute;right:14px;top:50%;transform:translateY(-50%);pointer-events:none;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1A1F5E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
@@ -128,13 +137,15 @@
               <textarea class="form-textarea" id="message" name="message" placeholder="Tell us about the property — size, number of rooms, date needed, any specific requirements…" rows="5"></textarea>
             </div>
 
+            <p id="form-status" role="status" aria-live="polite" style="display:none;margin-bottom:16px;padding:14px 16px;border-radius:8px;font-weight:600;"></p>
+
             <button type="submit" class="btn btn--primary" style="width:100%;justify-content:center;padding:14px;">
               Send Enquiry
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
             </button>
 
             <p style="font-size:0.78rem;opacity:0.5;text-align:center;margin-top:12px;">
-              Or call us directly on <a href="tel:07951455635" style="color:var(--blue);font-weight:700;">07951 455635</a>
+              Or call us directly on <a href="tel:07410701654" style="color:var(--blue);font-weight:700;">07410 701654</a>
             </p>
 
           </form>
@@ -263,6 +274,7 @@
   </div>
 </footer>
 
-<script src="main.js"></script>
+<script src="enquiry-form.js" defer></script>
+  <script src="main.js"></script>
 </body>
 </html>
