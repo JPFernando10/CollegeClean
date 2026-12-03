@@ -1393,3 +1393,7 @@ a.google-badge:hover { transform: translateY(-2px); }
 .results-tag--before { background: var(--white) !important; color: var(--navy) !important; }
 @media (max-width: 1024px) { .ba-pairs { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px)  { .ba-pairs { grid-template-columns: 1fr; } }
+
+/* Show portrait photos in full rather than cropped to landscape */
+.gallery-grid--portrait .gallery-item { aspect-ratio: 3 / 4; }
+.gallery-grid--2.gallery-grid--portrait { max-width: 760px; margin: 0 auto; }
