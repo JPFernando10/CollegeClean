@@ -1668,3 +1668,9 @@ h1 em, h2 em { font-style: italic; font-weight: 600; color: var(--blue); }
 }
 .est-price__from { font-size: 1rem; font-weight: 600; color: #6b7591; margin-right: 6px; letter-spacing: 0; }
 .est-small .est-scope-link::before { content: "\00a0·\00a0"; }
+.est-addon-carpets { margin-top: 6px; padding: 4px 14px; background: #F7F8FC; border-radius: 14px; }
+.est-row--compact { padding: 8px 0; }
+.est-row--compact .est-row__label { font-size: .92rem; }
+.est-row--compact .stepper__btn { width: 32px; height: 32px; font-size: 1.1rem; }
+.est-addon-carpets[hidden] { display: none !important; }
+@media (max-width: 520px) { .est-small .est-scope-link::before { content: none; } }

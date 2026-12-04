@@ -412,6 +412,53 @@
           <fieldset class="est-field" id="est-addons">
             <legend>Add-ons</legend>
             <label class="tick"><input type="checkbox" name="carpets"> <span>Carpet steam cleaning</span></label>
+            <div class="est-addon-carpets" id="est-addon-carpets" hidden>
+            <div class="est-row est-row--compact">
+              <span class="est-row__label">Single bedroom<small>£50</small></span>
+              <div class="stepper" data-min="0" data-max="10" data-plus="10">
+                <button type="button" class="stepper__btn" data-step="-1" aria-label="Fewer: Single bedroom">−</button>
+                <output class="stepper__val" aria-live="polite">0</output>
+                <button type="button" class="stepper__btn" data-step="1" aria-label="More: Single bedroom">+</button>
+                <input type="hidden" name="a_single" value="0">
+              </div>
+            </div>
+            <div class="est-row est-row--compact">
+              <span class="est-row__label">Double bedroom<small>£60</small></span>
+              <div class="stepper" data-min="0" data-max="10" data-plus="10">
+                <button type="button" class="stepper__btn" data-step="-1" aria-label="Fewer: Double bedroom">−</button>
+                <output class="stepper__val" aria-live="polite">0</output>
+                <button type="button" class="stepper__btn" data-step="1" aria-label="More: Double bedroom">+</button>
+                <input type="hidden" name="a_double" value="0">
+              </div>
+            </div>
+            <div class="est-row est-row--compact">
+              <span class="est-row__label">Living room<small>£60</small></span>
+              <div class="stepper" data-min="0" data-max="10" data-plus="10">
+                <button type="button" class="stepper__btn" data-step="-1" aria-label="Fewer: Living room">−</button>
+                <output class="stepper__val" aria-live="polite">0</output>
+                <button type="button" class="stepper__btn" data-step="1" aria-label="More: Living room">+</button>
+                <input type="hidden" name="a_living" value="0">
+              </div>
+            </div>
+            <div class="est-row est-row--compact">
+              <span class="est-row__label">Hall / landing<small>£30</small></span>
+              <div class="stepper" data-min="0" data-max="10" data-plus="10">
+                <button type="button" class="stepper__btn" data-step="-1" aria-label="Fewer: Hall / landing">−</button>
+                <output class="stepper__val" aria-live="polite">0</output>
+                <button type="button" class="stepper__btn" data-step="1" aria-label="More: Hall / landing">+</button>
+                <input type="hidden" name="a_hall" value="0">
+              </div>
+            </div>
+            <div class="est-row est-row--compact">
+              <span class="est-row__label">Stairs<small>£45</small></span>
+              <div class="stepper" data-min="0" data-max="10" data-plus="10">
+                <button type="button" class="stepper__btn" data-step="-1" aria-label="Fewer: Stairs">−</button>
+                <output class="stepper__val" aria-live="polite">0</output>
+                <button type="button" class="stepper__btn" data-step="1" aria-label="More: Stairs">+</button>
+                <input type="hidden" name="a_stairs" value="0">
+              </div>
+            </div>
+            </div>
           </fieldset>
         </div>
 

@@ -33,6 +33,13 @@
     { name: 'r_large',  price: 55, one: 'large rug',          many: 'large rugs' }
   ];
   var CARPET_MIN = 75;
+  var ADDON_CARPETS = [
+    { name: 'a_single', price: 50, one: 'single bedroom', many: 'single bedrooms' },
+    { name: 'a_double', price: 60, one: 'double bedroom', many: 'double bedrooms' },
+    { name: 'a_living', price: 60, one: 'living room',    many: 'living rooms' },
+    { name: 'a_hall',   price: 30, one: 'hall/landing',   many: 'halls/landings' },
+    { name: 'a_stairs', price: 45, one: 'staircase',      many: 'staircases' }
+  ];
 
   var SERVICE_NAMES = {
     eot: 'End of Tenancy Clean',
@@ -122,6 +129,13 @@
     r.wcs = num('wc_count');
     if (svc === 'builders' || r.beds === '8+') { r.quoted = true; return r; }
     r.low = PRICES[r.area][r.beds] + (r.baths - 1) * EXTRA_BATH[r.area] + r.wcs * WC;
+    r.addon = [];
+    if (checked('carpets')) {
+      ADDON_CARPETS.forEach(function (it) {
+        var n = num(it.name);
+        if (n) { r.addon.push(n + ' ' + (n === 1 ? it.one : it.many)); r.low += n * it.price; }
+      });
+    }
     r.high = round5(r.low * (1 + RANGE));
     return r;
   }
@@ -141,7 +155,8 @@
   }
 
   function extrasList(r) {
-    return (r.svc === 'eot' || r.svc === 'movein') && checked('carpets') ? ['carpet steam cleaning'] : [];
+    if (!((r.svc === 'eot' || r.svc === 'movein') && checked('carpets'))) return [];
+    return r.addon && r.addon.length ? ['carpet steam cleaning: ' + r.addon.join(', ')] : ['carpet steam cleaning'];
   }
 
   function update() {
@@ -153,19 +168,19 @@
     areaBox.hidden = isCarpets;
     carpetBox.hidden = !isCarpets;
     addonsBox.hidden = svc !== 'eot' && svc !== 'movein';
+    document.getElementById('est-addon-carpets').hidden = !checked('carpets');
     scopeToggle.hidden = svc !== 'eot' && svc !== 'movein';
     if (scopeToggle.hidden) scope.hidden = true;
 
     priceEl.innerHTML = r.quoted ? 'Quoted from photos'
       : '<span class="est-price__from">from</span>£' + r.low;
     detailEl.textContent = isCarpets ? SERVICE_NAMES[svc] :
-      summary(r) + ' · ' + AREA_SHORT[r.area];
+      summary(r) + ' · ' + AREA_SHORT[r.area] + (r.addon && r.addon.length ? ' · incl. carpets' : '');
 
     var notes = [];
     if (svc === 'builders') notes.push('After-builders cleans vary with the work done, so we price them from photos.');
     if (r.beds === '8+' && svc !== 'builders') notes.push('Properties with 8 or more bedrooms are priced individually.');
     if (r.minApplied) notes.push('£75 minimum booking applies.');
-    if (extrasList(r).length) notes.push('Carpet steam cleaning is added once we’ve seen the rooms.');
     notesEl.innerHTML = notes.map(function (n) { return '<li>' + n + '</li>'; }).join('');
     notesEl.style.display = notes.length ? 'block' : 'none';
 
