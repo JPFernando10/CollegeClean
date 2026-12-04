@@ -182,6 +182,14 @@
   form.addEventListener('change', update);
   update();
 
+  // Service card links preselect their service in the estimator
+  Array.prototype.forEach.call(document.querySelectorAll('[data-service]'), function (link) {
+    link.addEventListener('click', function () {
+      var radio = form.querySelector('input[name="service"][value="' + link.dataset.service + '"]');
+      if (radio) { radio.checked = true; update(); }
+    });
+  });
+
   // Hide the floating WhatsApp button while the estimator is on screen,
   // so it doesn't cover the price panel on phones.
   var floatBtn = document.querySelector('.wa-float');
