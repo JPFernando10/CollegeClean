@@ -1639,3 +1639,13 @@ h1 em, h2 em { font-style: italic; font-weight: 600; color: var(--blue); }
 .google-badge__stars { color: #FBBC05; font-size: .95rem; letter-spacing: 1px; }
 .google-badge__count { color: #5f6b8a; font-size: .86rem; padding-left: 10px; border-left: 1px solid #E6E9F4; }
 .google-badge__count, .google-badge__stars { white-space: nowrap; }
+/* Hero buttons */
+.hero__actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 28px; }
+.hero__actions .btn { height: 54px; padding: 0 26px; font-size: 1rem; justify-content: center; }
+.hero__actions .btn--primary { box-shadow: 0 10px 26px rgba(75,85,212,.45); }
+.hero__actions .btn--primary:hover { box-shadow: 0 14px 32px rgba(75,85,212,.55); }
+.hero__call-btn { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.28); letter-spacing: .01em; }
+.hero__call-btn:hover { background: rgba(255,255,255,.16); border-color: #fff; }
+@media (max-width: 520px) { .hero__actions .btn { width: 100%; } }
+.hero__actions .btn { white-space: nowrap; }
+@media (max-width: 520px) { .hero__actions .btn { padding: 0 16px; font-size: .95rem; height: 52px; } }
