@@ -1,5 +1,7 @@
-// Instant estimate for end of tenancy and move-in cleans.
-// Prices come from the College Clean rate cards (1 bathroom included).
+// Instant estimate for College Clean.
+// End of tenancy / move-in: price lists by area (1 bathroom included).
+// Carpets & upholstery: priced per item, £75 minimum.
+// After-builders: always quoted from photos.
 (function () {
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyU3hkIF7jUZl2PdwXhljgIwEUl05ns6G_6B2SqTln3WK_v_Kitz7babttFk5neVn-Z/exec';
   var WA_NUMBER = '447410701654';
@@ -13,6 +15,38 @@
   var WC = 25;
   var RANGE = 0.10; // top of the range is 10% above the base price
 
+  var CARPET_ITEMS = [
+    { name: 'c_single',   price: 50, one: 'single bedroom',  many: 'single bedrooms' },
+    { name: 'c_double',   price: 60, one: 'double bedroom',  many: 'double bedrooms' },
+    { name: 'c_living',   price: 60, one: 'living room',     many: 'living rooms' },
+    { name: 'c_hall',     price: 30, one: 'hallway/landing', many: 'hallways/landings' },
+    { name: 'c_stairs',   price: 45, one: 'staircase',       many: 'staircases' },
+    { name: 'c_sofa',     price: 65, one: 'sofa',            many: 'sofas' },
+    { name: 'c_chair',    price: 40, one: 'armchair',        many: 'armchairs' },
+    { name: 'c_mattress', price: 45, one: 'mattress',        many: 'mattresses' },
+    { name: 'c_rug',      price: 45, one: 'rug',             many: 'rugs' }
+  ];
+  var CARPET_MIN = 75;
+
+  var SERVICE_NAMES = {
+    eot: 'End of Tenancy Clean',
+    movein: 'Move-In Clean',
+    carpets: 'Carpet & Upholstery Clean',
+    builders: 'After-Builders Clean'
+  };
+
+  var INCLUDED = {
+    clean: ['Every room, including oven, fridge and cupboards inside',
+            'Inside windows, sills &amp; frames, where accessible',
+            'Photo report after the clean'],
+    carpets: ['Deep shampoo and hot-water extraction',
+              'Stain pre-treatment where needed',
+              'Photo report after the clean'],
+    builders: ['Dust and debris cleared from every surface',
+               'Paint splashes and residue removed where possible',
+               'Photo report after the clean']
+  };
+
   var form = document.getElementById('estimate-form');
   if (!form) return;
 
@@ -22,6 +56,12 @@
   var statusEl = document.getElementById('est-status');
   var waBtn = document.getElementById('est-whatsapp');
   var submitBtn = form.querySelector('button[type="submit"]');
+  var propertyBox = document.getElementById('est-property');
+  var carpetBox = document.getElementById('est-carpet-items');
+  var addonsBox = document.getElementById('est-addons');
+  var includedEl = document.getElementById('est-included');
+  var scopeToggle = document.getElementById('est-scope-toggle');
+  var scope = document.getElementById('est-scope');
 
   function val(name) {
     var el = form.querySelector('[name="' + name + '"]:checked') ||
@@ -30,6 +70,13 @@
     if (name === 'bedrooms' && el.value === '8') return '8+';
     return el.value;
   }
+  function num(name) { return parseInt(val(name), 10) || 0; }
+  function checked(name) {
+    var el = form.querySelector('input[type="checkbox"][name="' + name + '"]');
+    return !!(el && el.checked);
+  }
+  function round5(n) { return Math.round(n / 5) * 5; }
+  function service() { return val('service'); }
 
   // Plus / minus counters
   Array.prototype.forEach.call(form.querySelectorAll('.stepper'), function (st) {
@@ -52,66 +99,90 @@
     });
     render();
   });
-  function checked(name) {
-    var el = form.querySelector('input[name="' + name + '"]');
-    return !!(el && el.checked);
+
+  function carpetLines() {
+    var lines = [];
+    CARPET_ITEMS.forEach(function (it) {
+      var n = num(it.name);
+      if (n) lines.push({ label: n + ' ' + (n === 1 ? it.one : it.many), cost: n * it.price });
+    });
+    return lines;
   }
-  function round5(n) { return Math.round(n / 5) * 5; }
 
   function estimate() {
-    var area = val('area');
-    var beds = val('bedrooms');
-    var baths = parseInt(val('bath_count'), 10) || 1;
-    var wcs = parseInt(val('wc_count'), 10) || 0;
-    var r = { area: area, beds: beds, baths: baths, wcs: wcs, quoted: false };
+    var svc = service();
+    var r = { svc: svc, area: val('area') };
 
-    if (beds === '8+') { r.quoted = true; return r; }
-    var base = PRICES[area][beds];
-    r.low = base + (baths - 1) * EXTRA_BATH[area] + wcs * WC;
+    if (svc === 'carpets') {
+      var lines = carpetLines();
+      var total = lines.reduce(function (t, l) { return t + l.cost; }, 0);
+      r.lines = lines;
+      r.empty = !lines.length;
+      r.minApplied = total > 0 && total < CARPET_MIN;
+      r.low = Math.max(total, CARPET_MIN);
+      return r;
+    }
+
+    r.beds = val('bedrooms');
+    r.baths = num('bath_count') || 1;
+    r.wcs = num('wc_count');
+    if (svc === 'builders' || r.beds === '8+') { r.quoted = true; return r; }
+    r.low = PRICES[r.area][r.beds] + (r.baths - 1) * EXTRA_BATH[r.area] + r.wcs * WC;
     r.high = round5(r.low * (1 + RANGE));
     return r;
   }
 
-  function bedLabel(b) { return b + ' bed'; }
-
   function summary(r) {
-    var parts = [bedLabel(r.beds), r.baths + (r.baths >= 4 ? '+' : '') + ' bath'];
+    if (r.svc === 'carpets') {
+      return r.empty ? 'nothing added yet' : r.lines.map(function (l) { return l.label; }).join(', ');
+    }
+    var parts = [r.beds + ' bed', r.baths + (r.baths >= 4 ? '+' : '') + ' bath'];
     if (r.wcs) parts.push(r.wcs + (r.wcs >= 3 ? '+' : '') + ' WC');
     return parts.join(' · ');
   }
 
   function priceText(r) {
-    return r.quoted ? 'Quoted from photos' : '£' + r.low + '–£' + r.high;
+    if (r.quoted) return 'Quoted from photos';
+    if (r.svc === 'carpets') return r.empty ? 'From £75' : '£' + r.low;
+    return '£' + r.low + '–£' + r.high;
   }
 
-  function serviceName() {
-    return val('service') === 'movein' ? 'Move-In Clean' : 'End of Tenancy Clean';
-  }
-
-  function extrasList() {
-    var x = [];
-    if (checked('carpets')) x.push('carpet steam cleaning');
-    if (checked('furnished')) x.push('fully furnished');
-    return x;
+  function extrasList(r) {
+    return (r.svc === 'eot' || r.svc === 'movein') && checked('carpets') ? ['carpet steam cleaning'] : [];
   }
 
   function update() {
     var r = estimate();
+    var svc = r.svc;
+    var isCarpets = svc === 'carpets';
+
+    propertyBox.hidden = isCarpets;
+    carpetBox.hidden = !isCarpets;
+    addonsBox.hidden = svc !== 'eot' && svc !== 'movein';
+    scopeToggle.hidden = svc !== 'eot' && svc !== 'movein';
+    if (scopeToggle.hidden) scope.hidden = true;
+
     priceEl.textContent = priceText(r);
-    detailEl.textContent = serviceName() + ' · ' + summary(r) + ' · ' + AREA_NAMES[r.area];
+    detailEl.textContent = SERVICE_NAMES[svc] +
+      (isCarpets ? '' : ' · ' + summary(r) + ' · ' + AREA_NAMES[r.area]);
 
     var notes = [];
-    if (r.quoted) notes.push('Properties with 8 or more bedrooms are priced individually.');
-    if (checked('carpets')) notes.push('Carpet steam cleaning is added once we’ve seen the rooms.');
-    if (checked('furnished')) notes.push('Fully furnished properties are confirmed from photos.');
+    if (svc === 'builders') notes.push('After-builders cleans vary with the work done, so we price them from photos.');
+    if (r.beds === '8+' && svc !== 'builders') notes.push('Properties with 8 or more bedrooms are priced individually.');
+    if (isCarpets) notes.push(r.empty ? 'Add the rooms and items you need cleaned.' : summary(r) + '.');
+    if (r.minApplied) notes.push('£75 minimum booking applies.');
+    if (extrasList(r).length) notes.push('Carpet steam cleaning is added once we’ve seen the rooms.');
     notesEl.innerHTML = notes.map(function (n) { return '<li>' + n + '</li>'; }).join('');
     notesEl.style.display = notes.length ? 'block' : 'none';
 
-    var msg = 'Hi College Clean, I’d like a fixed price for my ' + serviceName().toLowerCase() + '.\n' +
-      'Property: ' + summary(r) + '\n' +
-      'Area: ' + AREA_NAMES[r.area] + '\n' +
+    var inc = INCLUDED[isCarpets ? 'carpets' : svc === 'builders' ? 'builders' : 'clean'];
+    includedEl.innerHTML = inc.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+
+    var msg = 'Hi College Clean, I’d like a fixed price for my ' + SERVICE_NAMES[svc].toLowerCase() + '.\n' +
+      (isCarpets ? 'Items: ' + summary(r) + '\n' : 'Property: ' + summary(r) + '\nArea: ' + AREA_NAMES[r.area] + '\n') +
+      (svc === 'builders' ? 'Work done:\n' : '') +
       'Website estimate: ' + priceText(r) + '\n' +
-      (extrasList().length ? 'Extras: ' + extrasList().join(', ') + '\n' : '') +
+      (extrasList(r).length ? 'Extras: ' + extrasList(r).join(', ') + '\n' : '') +
       'Postcode:\nDate needed:\n(I’ll send a few photos)';
     waBtn.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
   }
@@ -119,8 +190,6 @@
   form.addEventListener('change', update);
   update();
 
-  var scopeToggle = document.getElementById('est-scope-toggle');
-  var scope = document.getElementById('est-scope');
   scopeToggle.addEventListener('click', function () {
     scope.hidden = !scope.hidden;
     scopeToggle.setAttribute('aria-expanded', String(!scope.hidden));
@@ -141,14 +210,17 @@
     if (!form.checkValidity()) { form.reportValidity(); return; }
 
     var r = estimate();
+    var isCarpets = r.svc === 'carpets';
     var data = new URLSearchParams();
-        data.append('phone', form.querySelector('[name="phone"]').value);
-        data.append('website', form.querySelector('[name="website"]').value);
-    data.append('service', serviceName());
-    data.append('bedrooms', bedLabel(r.beds));
-    data.append('bathrooms', r.baths + (r.wcs ? ' + ' + r.wcs + ' WC' : ''));
-    data.append('quoted_price', priceText(r) + ' (website estimate, ' + AREA_NAMES[r.area] + ')');
-    data.append('message', 'Call back requested from the instant estimate.' + (extrasList().length ? ' Extras: ' + extrasList().join(', ') + '.' : ''));
+    data.append('phone', form.querySelector('[name="phone"]').value);
+    data.append('website', form.querySelector('[name="website"]').value);
+    data.append('service', SERVICE_NAMES[r.svc]);
+    data.append('bedrooms', isCarpets ? '' : r.beds + ' bed');
+    data.append('bathrooms', isCarpets ? '' : r.baths + (r.wcs ? ' + ' + r.wcs + ' WC' : ''));
+    data.append('quoted_price', priceText(r) + ' (website estimate' + (isCarpets ? '' : ', ' + AREA_NAMES[r.area]) + ')');
+    data.append('message', 'Call back requested from the instant estimate.' +
+      (isCarpets && !r.empty ? ' Items: ' + summary(r) + '.' : '') +
+      (extrasList(r).length ? ' Extras: ' + extrasList(r).join(', ') + '.' : ''));
     data.append('page', window.location.pathname + '#estimate');
 
     submitBtn.disabled = true;

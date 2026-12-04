@@ -1485,3 +1485,6 @@ h1 em, h2 em { font-style: italic; font-weight: 600; color: var(--blue); }
 .steps h3 { font-size: 1.1rem; margin-bottom: 6px; color: var(--navy); }
 .steps p { font-size: .93rem; opacity: .8; }
 @media (max-width: 768px) { .steps { grid-template-columns: 1fr; gap: 12px; } .steps li { padding: 20px; } }
+.est-min { font-size: .8rem; color: #6b7591; padding: 8px 0 2px; }
+.est-counts[hidden], .est-field[hidden], .est-scope-link[hidden] { display: none !important; }
+.chips .chip span { white-space: nowrap; }
