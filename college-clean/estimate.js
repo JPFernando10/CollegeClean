@@ -5,7 +5,7 @@
   var WA_NUMBER = '447410701654';
 
   var PRICES = {
-    london:   { studio: 215, 1: 245, 2: 295, 3: 345, 4: 385, 5: 425, 6: 465, 7: 505 },
+    london:   { studio: 215, 1: 245, 2: 295, 3: 345, 4: 395, 5: 445, 6: 495, 7: 545 },
     midlands: { studio: 195, 1: 225, 2: 275, 3: 325, 4: 365, 5: 405, 6: 445, 7: 485 }
   };
   var AREA_NAMES = { london: 'London & Hertfordshire', midlands: 'Midlands & Cambridgeshire' };
