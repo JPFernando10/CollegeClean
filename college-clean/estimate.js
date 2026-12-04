@@ -9,7 +9,7 @@
     midlands: { studio: 195, 1: 225, 2: 275, 3: 325, 4: 365, 5: 405, 6: 445, 7: 485 }
   };
   var AREA_NAMES = { london: 'London & Hertfordshire', midlands: 'Midlands & Cambridgeshire' };
-  var EXTRA_BATH = 40;
+  var EXTRA_BATH = { london: 50, midlands: 40 };
   var WC = 25;
   var RANGE = 0.10; // top of the range is 10% above the base price
 
@@ -42,7 +42,7 @@
 
     if (beds === '8+') { r.quoted = true; return r; }
     var base = PRICES[area][beds];
-    r.low = base + (baths - 1) * EXTRA_BATH + wcs * WC;
+    r.low = base + (baths - 1) * EXTRA_BATH[area] + wcs * WC;
     r.high = round5(r.low * (1 + RANGE));
     return r;
   }

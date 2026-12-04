@@ -1453,3 +1453,6 @@ h1 em, h2 em { font-style: italic; font-weight: 600; color: var(--blue); }
 .topbar em { font-style: normal; }
 .hero__call { color: rgba(255,255,255,.8); font-size: .9rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 #estimate { scroll-margin-top: 80px; }
+.trade-banner { margin-top: 20px; background: #fff; border: 1.5px solid var(--accent); border-radius: var(--radius); padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; gap: 18px; font-size: .95rem; color: var(--navy); }
+.trade-banner .btn { flex-shrink: 0; }
+@media (max-width: 700px) { .trade-banner { flex-direction: column; align-items: flex-start; } }
