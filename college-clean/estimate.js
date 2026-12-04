@@ -11,6 +11,7 @@
     midlands: { 1: 235, 2: 285, 3: 335, 4: 385, 5: 435, 6: 485, 7: 525 }
   };
   var AREA_NAMES = { london: 'London, Herts & Cambridge', midlands: 'Peterborough & the Midlands' };
+  var AREA_SHORT = { london: 'London area', midlands: 'Midlands' };
   var EXTRA_BATH = { london: 50, midlands: 45 };
   var WC = 25;
   var RANGE = 0.10; // top of the range is 10% above the base price
@@ -40,18 +41,6 @@
     builders: 'After-Builders Clean'
   };
 
-  var INCLUDED = {
-    clean: ['Every room, including oven, fridge and cupboards inside',
-            'Inside windows, sills &amp; frames, where accessible',
-            'Photo report after the clean'],
-    carpets: ['Deep shampoo and hot-water extraction',
-              'Stain pre-treatment where needed',
-              'Photo report after the clean'],
-    builders: ['Dust and debris cleared from every surface',
-               'Paint splashes and residue removed where possible',
-               'Photo report after the clean']
-  };
-
   var form = document.getElementById('estimate-form');
   if (!form) return;
 
@@ -64,7 +53,7 @@
   var propertyBox = document.getElementById('est-property');
   var carpetBox = document.getElementById('est-carpet-items');
   var addonsBox = document.getElementById('est-addons');
-  var includedEl = document.getElementById('est-included');
+  var areaBox = document.getElementById('est-area');
   var scopeToggle = document.getElementById('est-scope-toggle');
   var scope = document.getElementById('est-scope');
 
@@ -162,26 +151,24 @@
     var isCarpets = svc === 'carpets';
 
     propertyBox.hidden = isCarpets;
+    areaBox.hidden = isCarpets;
     carpetBox.hidden = !isCarpets;
     addonsBox.hidden = svc !== 'eot' && svc !== 'movein';
     scopeToggle.hidden = svc !== 'eot' && svc !== 'movein';
     if (scopeToggle.hidden) scope.hidden = true;
 
     priceEl.textContent = priceText(r);
-    detailEl.textContent = SERVICE_NAMES[svc] +
-      (isCarpets ? '' : ' · ' + summary(r) + ' · ' + AREA_NAMES[r.area]);
+    detailEl.textContent = isCarpets ? SERVICE_NAMES[svc] :
+      summary(r) + ' · ' + AREA_SHORT[r.area];
 
     var notes = [];
     if (svc === 'builders') notes.push('After-builders cleans vary with the work done, so we price them from photos.');
     if (r.beds === '8+' && svc !== 'builders') notes.push('Properties with 8 or more bedrooms are priced individually.');
-    if (isCarpets) notes.push(r.empty ? 'Add the rooms and items you need cleaned.' : summary(r) + '.');
     if (r.minApplied) notes.push('£75 minimum booking applies.');
     if (extrasList(r).length) notes.push('Carpet steam cleaning is added once we’ve seen the rooms.');
     notesEl.innerHTML = notes.map(function (n) { return '<li>' + n + '</li>'; }).join('');
     notesEl.style.display = notes.length ? 'block' : 'none';
 
-    var inc = INCLUDED[isCarpets ? 'carpets' : svc === 'builders' ? 'builders' : 'clean'];
-    includedEl.innerHTML = inc.map(function (t) { return '<li>' + t + '</li>'; }).join('');
 
     var msg = 'Hi College Clean, I’d like a fixed price for my ' + SERVICE_NAMES[svc].toLowerCase() + '.\n' +
       (isCarpets ? 'Items: ' + summary(r) + '\n' : 'Property: ' + summary(r) + '\nArea: ' + AREA_NAMES[r.area] + '\n') +
@@ -198,7 +185,7 @@
   scopeToggle.addEventListener('click', function () {
     scope.hidden = !scope.hidden;
     scopeToggle.setAttribute('aria-expanded', String(!scope.hidden));
-    scopeToggle.textContent = scope.hidden ? 'See what’s included' : 'Hide what’s included';
+    scopeToggle.textContent = scope.hidden ? ' · See what’s included' : ' · Hide';
   });
 
   var moreToggle = document.getElementById('est-more-toggle');

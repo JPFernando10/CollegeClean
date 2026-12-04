@@ -1492,3 +1492,11 @@ h1 em, h2 em { font-style: italic; font-weight: 600; color: var(--blue); }
 .est-more[hidden], #est-mattresses[hidden] { display: none !important; }
 #est-mattresses { border-top: 1px solid #eef0fb; }
 .est-group { font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); padding: 14px 0 0; }
+.chips--grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.chips--grid .chip span { display: block; width: 100%; padding: 10px 8px; }
+#est-area[hidden] { display: none !important; }
+.est-small .est-scope-link { margin: 0; font-size: inherit; color: var(--accent); }
+.estimate__result .est-btn:first-of-type { margin-top: 18px; }
+.est-callback-link { margin-top: 6px; }
+.est-small .est-scope-link { text-decoration: none; } .est-small .est-scope-link { white-space: pre; }
+@media (max-width: 520px) { .chips--area { grid-template-columns: 1fr; } }
