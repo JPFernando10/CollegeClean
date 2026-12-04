@@ -1602,3 +1602,4 @@ h1 em, h2 em { font-style: italic; font-weight: 600; color: var(--blue); }
 .est-small .est-scope-link { white-space: normal; }
 .est-small .est-scope-link::before { content: " · "; color: #6b7591; }
 @media (max-width: 520px) { .est-small .est-scope-link { display: block; margin-top: 4px; } .est-small .est-scope-link::before { content: none; } }
+.agents-split__lead { color: #2f3866 !important; font-weight: 500; }
