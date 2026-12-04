@@ -6,10 +6,10 @@
 
   var PRICES = {
     london:   { studio: 215, 1: 245, 2: 295, 3: 345, 4: 395, 5: 445, 6: 495, 7: 545 },
-    midlands: { studio: 195, 1: 225, 2: 275, 3: 325, 4: 365, 5: 405, 6: 445, 7: 485 }
+    midlands: { studio: 195, 1: 235, 2: 285, 3: 335, 4: 380, 5: 425, 6: 470, 7: 515 }
   };
   var AREA_NAMES = { london: 'London & Hertfordshire', midlands: 'Midlands & Cambridgeshire' };
-  var EXTRA_BATH = { london: 50, midlands: 40 };
+  var EXTRA_BATH = { london: 50, midlands: 45 };
   var WC = 25;
   var RANGE = 0.10; // top of the range is 10% above the base price
 
