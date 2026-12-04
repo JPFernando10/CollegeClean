@@ -137,8 +137,7 @@
 
   function priceText(r) {
     if (r.quoted) return 'Quoted from photos';
-    if (r.svc === 'carpets') return r.empty ? 'From £75' : '£' + r.low;
-    return '£' + r.low + '–£' + r.high;
+    return 'From £' + r.low;
   }
 
   function extrasList(r) {
@@ -157,7 +156,8 @@
     scopeToggle.hidden = svc !== 'eot' && svc !== 'movein';
     if (scopeToggle.hidden) scope.hidden = true;
 
-    priceEl.textContent = priceText(r);
+    priceEl.innerHTML = r.quoted ? 'Quoted from photos'
+      : '<span class="est-price__from">from</span>£' + r.low;
     detailEl.textContent = isCarpets ? SERVICE_NAMES[svc] :
       summary(r) + ' · ' + AREA_SHORT[r.area];
 
