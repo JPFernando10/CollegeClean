@@ -24,9 +24,34 @@
   var submitBtn = form.querySelector('button[type="submit"]');
 
   function val(name) {
-    var el = form.querySelector('[name="' + name + '"]:checked') || form.querySelector('select[name="' + name + '"]');
-    return el ? el.value : '';
+    var el = form.querySelector('[name="' + name + '"]:checked') ||
+             form.querySelector('input[type="hidden"][name="' + name + '"]');
+    if (!el) return '';
+    if (name === 'bedrooms' && el.value === '8') return '8+';
+    return el.value;
   }
+
+  // Plus / minus counters
+  Array.prototype.forEach.call(form.querySelectorAll('.stepper'), function (st) {
+    var min = parseInt(st.dataset.min, 10), max = parseInt(st.dataset.max, 10);
+    var input = st.querySelector('input'), out = st.querySelector('output');
+    var btns = st.querySelectorAll('.stepper__btn');
+    function render() {
+      var v = parseInt(input.value, 10);
+      out.textContent = v === max ? st.dataset.plus : v;
+      btns[0].disabled = v <= min;
+      btns[1].disabled = v >= max;
+    }
+    Array.prototype.forEach.call(btns, function (b) {
+      b.addEventListener('click', function () {
+        var v = Math.min(max, Math.max(min, parseInt(input.value, 10) + parseInt(b.dataset.step, 10)));
+        input.value = v;
+        render();
+        update();
+      });
+    });
+    render();
+  });
   function checked(name) {
     var el = form.querySelector('input[name="' + name + '"]');
     return !!(el && el.checked);
@@ -51,7 +76,7 @@
 
   function summary(r) {
     var parts = [bedLabel(r.beds), r.baths + (r.baths >= 4 ? '+' : '') + ' bath'];
-    if (r.wcs) parts.push(r.wcs + ' WC');
+    if (r.wcs) parts.push(r.wcs + (r.wcs >= 3 ? '+' : '') + ' WC');
     return parts.join(' · ');
   }
 

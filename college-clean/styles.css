@@ -1457,3 +1457,13 @@ h1 em, h2 em { font-style: italic; font-weight: 600; color: var(--blue); }
 .trade-banner .btn { flex-shrink: 0; }
 @media (max-width: 700px) { .trade-banner { flex-direction: column; align-items: flex-start; } }
 @media (max-width: 700px) { .trade-banner { flex-direction: row !important; align-items: center !important; padding: 14px 16px; } .trade-banner .btn { padding: 10px 18px; } }
+.est-counts { border-top: 1px solid #eef0fb; border-bottom: 1px solid #eef0fb; padding: 6px 0; }
+.est-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; }
+.est-row + .est-row { border-top: 1px solid #eef0fb; }
+.est-row__label { font-weight: 600; color: var(--navy); font-size: .98rem; }
+.stepper { display: flex; align-items: center; gap: 12px; }
+.stepper__btn { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid #d4d8f0; background: #fff; color: var(--navy); font-size: 1.3rem; font-weight: 600; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all var(--transition); font-family: var(--font); }
+.stepper__btn:hover:not(:disabled) { border-color: var(--navy); background: var(--navy); color: #fff; }
+.stepper__btn:disabled { opacity: .35; cursor: default; }
+.stepper__val { min-width: 30px; text-align: center; font-size: 1.15rem; font-weight: 800; color: var(--navy); }
+.est-row__label small { display: block; font-size: .78rem; font-weight: 500; color: #6b7591; }
