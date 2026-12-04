@@ -1488,3 +1488,6 @@ h1 em, h2 em { font-style: italic; font-weight: 600; color: var(--blue); }
 .est-min { font-size: .8rem; color: #6b7591; padding: 8px 0 2px; }
 .est-counts[hidden], .est-field[hidden], .est-scope-link[hidden] { display: none !important; }
 .chips .chip span { white-space: nowrap; }
+.est-more { background: none; border: 0; padding: 12px 0 4px; color: var(--blue); font-family: var(--font); font-weight: 700; font-size: .92rem; cursor: pointer; }
+.est-more[hidden], #est-mattresses[hidden] { display: none !important; }
+#est-mattresses { border-top: 1px solid #eef0fb; }

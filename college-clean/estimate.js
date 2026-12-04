@@ -16,15 +16,14 @@
   var RANGE = 0.10; // top of the range is 10% above the base price
 
   var CARPET_ITEMS = [
-    { name: 'c_single',   price: 50, one: 'single bedroom',  many: 'single bedrooms' },
-    { name: 'c_double',   price: 60, one: 'double bedroom',  many: 'double bedrooms' },
-    { name: 'c_living',   price: 60, one: 'living room',     many: 'living rooms' },
-    { name: 'c_hall',     price: 30, one: 'hallway/landing', many: 'hallways/landings' },
-    { name: 'c_stairs',   price: 45, one: 'staircase',       many: 'staircases' },
-    { name: 'c_sofa',     price: 65, one: 'sofa',            many: 'sofas' },
-    { name: 'c_chair',    price: 40, one: 'armchair',        many: 'armchairs' },
-    { name: 'c_mattress', price: 45, one: 'mattress',        many: 'mattresses' },
-    { name: 'c_rug',      price: 45, one: 'rug',             many: 'rugs' }
+    { name: 'c_single', price: 50, one: 'single bedroom',     many: 'single bedrooms' },
+    { name: 'c_double', price: 60, one: 'double bedroom',     many: 'double bedrooms' },
+    { name: 'c_living', price: 60, one: 'living room',        many: 'living rooms' },
+    { name: 'c_hall',   price: 30, one: 'hall/landing',       many: 'halls/landings' },
+    { name: 'c_stairs', price: 45, one: 'staircase',          many: 'staircases' },
+    { name: 'm_single', price: 55, one: 'single mattress',    many: 'single mattresses' },
+    { name: 'm_double', price: 70, one: 'double mattress',    many: 'double mattresses' },
+    { name: 'm_king',   price: 90, one: 'king-size mattress', many: 'king-size mattresses' }
   ];
   var CARPET_MIN = 75;
 
@@ -194,6 +193,13 @@
     scope.hidden = !scope.hidden;
     scopeToggle.setAttribute('aria-expanded', String(!scope.hidden));
     scopeToggle.textContent = scope.hidden ? 'See what’s included' : 'Hide what’s included';
+  });
+
+  var moreToggle = document.getElementById('est-more-toggle');
+  var more = document.getElementById('est-mattresses');
+  moreToggle.addEventListener('click', function () {
+    more.hidden = false;
+    moreToggle.hidden = true;
   });
 
   var toggle = document.getElementById('est-callback-toggle');
