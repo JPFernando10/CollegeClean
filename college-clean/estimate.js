@@ -119,6 +119,14 @@
   form.addEventListener('change', update);
   update();
 
+  var scopeToggle = document.getElementById('est-scope-toggle');
+  var scope = document.getElementById('est-scope');
+  scopeToggle.addEventListener('click', function () {
+    scope.hidden = !scope.hidden;
+    scopeToggle.setAttribute('aria-expanded', String(!scope.hidden));
+    scopeToggle.textContent = scope.hidden ? 'See what’s included' : 'Hide what’s included';
+  });
+
   var toggle = document.getElementById('est-callback-toggle');
   var callback = document.getElementById('est-callback');
   toggle.addEventListener('click', function () {
