@@ -182,6 +182,15 @@
   form.addEventListener('change', update);
   update();
 
+  // Hide the floating WhatsApp button while the estimator is on screen,
+  // so it doesn't cover the price panel on phones.
+  var floatBtn = document.querySelector('.wa-float');
+  if (floatBtn && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      floatBtn.classList.toggle('wa-float--hidden', entries[0].isIntersecting);
+    }, { threshold: 0.15 }).observe(document.getElementById('estimate'));
+  }
+
   scopeToggle.addEventListener('click', function () {
     scope.hidden = !scope.hidden;
     scopeToggle.setAttribute('aria-expanded', String(!scope.hidden));

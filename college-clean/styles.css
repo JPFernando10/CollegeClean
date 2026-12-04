@@ -1500,3 +1500,7 @@ h1 em, h2 em { font-style: italic; font-weight: 600; color: var(--blue); }
 .est-callback-link { margin-top: 6px; }
 .est-small .est-scope-link { text-decoration: none; } .est-small .est-scope-link { white-space: pre; }
 @media (max-width: 520px) { .chips--area { grid-template-columns: 1fr; } }
+.wa-float { transition: opacity .2s, transform .2s; }
+.wa-float--hidden { opacity: 0; transform: scale(.8); pointer-events: none; }
+.agents-list { grid-template-columns: repeat(3, auto) !important; justify-content: center; }
+@media (max-width: 768px) { .agents-list { grid-template-columns: 1fr !important; justify-content: start; } }
