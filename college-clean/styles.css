@@ -1504,3 +1504,4 @@ h1 em, h2 em { font-style: italic; font-weight: 600; color: var(--blue); }
 .wa-float--hidden { opacity: 0; transform: scale(.8); pointer-events: none; }
 .agents-list { grid-template-columns: repeat(3, auto) !important; justify-content: center; }
 @media (max-width: 768px) { .agents-list { grid-template-columns: 1fr !important; justify-content: start; } }
+.cta-actions { display: flex; gap: 10px; flex-wrap: wrap; }
