@@ -5,8 +5,8 @@
   var WA_NUMBER = '447410701654';
 
   var PRICES = {
-    london:   { studio: 215, 1: 245, 2: 295, 3: 345, 4: 395, 5: 445, 6: 495, 7: 545 },
-    midlands: { studio: 195, 1: 235, 2: 285, 3: 335, 4: 380, 5: 425, 6: 470, 7: 515 }
+    london:   { 1: 245, 2: 295, 3: 345, 4: 395, 5: 445, 6: 495, 7: 545 },
+    midlands: { 1: 235, 2: 285, 3: 335, 4: 380, 5: 425, 6: 470, 7: 515 }
   };
   var AREA_NAMES = { london: 'London & Hertfordshire', midlands: 'Midlands & Cambridgeshire' };
   var EXTRA_BATH = { london: 50, midlands: 45 };
@@ -47,7 +47,7 @@
     return r;
   }
 
-  function bedLabel(b) { return b === 'studio' ? 'Studio' : b + ' bed'; }
+  function bedLabel(b) { return b + ' bed'; }
 
   function summary(r) {
     var parts = [bedLabel(r.beds), r.baths + (r.baths >= 4 ? '+' : '') + ' bath'];
