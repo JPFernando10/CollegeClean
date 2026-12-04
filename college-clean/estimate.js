@@ -107,7 +107,7 @@
     notesEl.innerHTML = notes.map(function (n) { return '<li>' + n + '</li>'; }).join('');
     notesEl.style.display = notes.length ? 'block' : 'none';
 
-    var msg = 'Hi College Clean, I’d like a fixed price for a ' + serviceName().toLowerCase() + '.\n' +
+    var msg = 'Hi College Clean, I’d like a fixed price for my ' + serviceName().toLowerCase() + '.\n' +
       'Property: ' + summary(r) + '\n' +
       'Area: ' + AREA_NAMES[r.area] + '\n' +
       'Website estimate: ' + priceText(r) + '\n' +
@@ -119,22 +119,28 @@
   form.addEventListener('change', update);
   update();
 
+  var toggle = document.getElementById('est-callback-toggle');
+  var callback = document.getElementById('est-callback');
+  toggle.addEventListener('click', function () {
+    callback.hidden = !callback.hidden;
+    toggle.setAttribute('aria-expanded', String(!callback.hidden));
+    if (!callback.hidden) callback.querySelector('input').focus();
+  });
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (callback.hidden) return;
     if (!form.checkValidity()) { form.reportValidity(); return; }
 
     var r = estimate();
     var data = new URLSearchParams();
-    data.append('name', form.querySelector('[name="name"]').value);
-    data.append('phone', form.querySelector('[name="phone"]').value);
-    data.append('postcode', form.querySelector('[name="postcode"]').value);
-    data.append('preferred_date', form.querySelector('[name="preferred_date"]').value);
-    data.append('website', form.querySelector('[name="website"]').value);
+        data.append('phone', form.querySelector('[name="phone"]').value);
+        data.append('website', form.querySelector('[name="website"]').value);
     data.append('service', serviceName());
     data.append('bedrooms', bedLabel(r.beds));
     data.append('bathrooms', r.baths + (r.wcs ? ' + ' + r.wcs + ' WC' : ''));
     data.append('quoted_price', priceText(r) + ' (website estimate, ' + AREA_NAMES[r.area] + ')');
-    data.append('message', 'Instant estimate request.' + (extrasList().length ? ' Extras: ' + extrasList().join(', ') + '.' : ''));
+    data.append('message', 'Call back requested from the instant estimate.' + (extrasList().length ? ' Extras: ' + extrasList().join(', ') + '.' : ''));
     data.append('page', window.location.pathname + '#estimate');
 
     submitBtn.disabled = true;
@@ -144,9 +150,8 @@
     fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: data })
       .then(function () {
         statusEl.className = 'est-status est-status--ok';
-        statusEl.innerHTML = 'Thanks, we’ve got your details and will confirm your fixed price shortly. ' +
-          'To speed it up, <a href="' + waBtn.href + '" target="_blank" rel="noopener">send us a few photos on WhatsApp</a>.';
-        form.querySelector('[name="name"]').value = '';
+        statusEl.innerHTML = 'Thanks, we’ll call you back shortly. To speed things up, ' +
+          '<a href="' + waBtn.href + '" target="_blank" rel="noopener">send us a few photos on WhatsApp</a>.';
         form.querySelector('[name="phone"]').value = '';
       })
       .catch(function () {

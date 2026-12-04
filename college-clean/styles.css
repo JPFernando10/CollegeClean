@@ -1467,3 +1467,6 @@ h1 em, h2 em { font-style: italic; font-weight: 600; color: var(--blue); }
 .stepper__btn:disabled { opacity: .35; cursor: default; }
 .stepper__val { min-width: 30px; text-align: center; font-size: 1.15rem; font-weight: 800; color: var(--navy); }
 .est-row__label small { display: block; font-size: .78rem; font-weight: 500; color: #6b7591; }
+.est-callback-link { background: none; border: 0; color: var(--accent); font-family: var(--font); font-weight: 700; font-size: .92rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; margin: 14px auto 0; display: block; }
+.est-callback { display: grid; gap: 4px; margin-top: 10px; }
+.est-callback[hidden] { display: none; }
