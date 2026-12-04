@@ -1645,3 +1645,10 @@ h1 em, h2 em { font-style: italic; font-weight: 600; color: var(--blue); }
 .form-label { text-transform: none; letter-spacing: 0; font-size: .9rem; }
 .form-optional { font-weight: 500; color: #6b7591; }
 .service-card--photo .service-card__img { max-width: none !important; width: calc(100% + 56px) !important; height: auto !important; aspect-ratio: 4 / 3; object-fit: cover; align-self: auto; flex-shrink: 0; }
+/* Google rating badge */
+.google-badge { gap: 8px; padding: 9px 18px 9px 12px; border: 1px solid #E6E9F4; box-shadow: 0 4px 14px rgba(26,31,94,.10); }
+.google-badge__logo { flex-shrink: 0; }
+.google-badge__score { font-weight: 800; font-size: 1rem; color: var(--navy); }
+.google-badge__stars { color: #FBBC05; font-size: .95rem; letter-spacing: 1px; }
+.google-badge__count { color: #5f6b8a; font-size: .86rem; padding-left: 10px; border-left: 1px solid #E6E9F4; }
+.google-badge__count, .google-badge__stars { white-space: nowrap; }
