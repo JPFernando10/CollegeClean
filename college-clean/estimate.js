@@ -196,6 +196,8 @@
   if (floatBtn && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (entries) {
       floatBtn.classList.toggle('wa-float--hidden', entries[0].isIntersecting);
+      var bar = document.querySelector('.mbar');
+      if (bar) bar.classList.toggle('mbar--hidden', entries[0].isIntersecting);
     }, { threshold: 0.15 }).observe(document.getElementById('estimate'));
   }
 
