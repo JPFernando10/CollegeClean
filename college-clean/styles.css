@@ -1491,3 +1491,4 @@ h1 em, h2 em { font-style: italic; font-weight: 600; color: var(--blue); }
 .est-more { background: none; border: 0; padding: 12px 0 4px; color: var(--blue); font-family: var(--font); font-weight: 700; font-size: .92rem; cursor: pointer; }
 .est-more[hidden], #est-mattresses[hidden] { display: none !important; }
 #est-mattresses { border-top: 1px solid #eef0fb; }
+.est-group { font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); padding: 14px 0 0; }

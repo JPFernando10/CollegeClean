@@ -323,37 +323,94 @@
               <input type="hidden" name="c_stairs" value="0">
             </div>
           </div>
-          <button type="button" class="est-more" id="est-more-toggle" aria-expanded="false" aria-controls="est-mattresses">+ Add mattresses</button>
+          <button type="button" class="est-more" id="est-more-toggle" aria-expanded="false" aria-controls="est-mattresses">+ Add mattresses, sofas or rugs</button>
           <div id="est-mattresses" hidden>
+          <p class="est-group">Mattresses</p>
           <div class="est-row">
-            <span class="est-row__label">Single mattress<small>£55</small></span>
+            <span class="est-row__label">Single<small>£55</small></span>
             <div class="stepper" data-min="0" data-max="10" data-plus="10">
-              <button type="button" class="stepper__btn" data-step="-1" aria-label="Fewer: Single mattress">−</button>
+              <button type="button" class="stepper__btn" data-step="-1" aria-label="Fewer: Single">−</button>
               <output class="stepper__val" aria-live="polite">0</output>
-              <button type="button" class="stepper__btn" data-step="1" aria-label="More: Single mattress">+</button>
+              <button type="button" class="stepper__btn" data-step="1" aria-label="More: Single">+</button>
               <input type="hidden" name="m_single" value="0">
             </div>
           </div>
           <div class="est-row">
-            <span class="est-row__label">Double mattress<small>£70</small></span>
+            <span class="est-row__label">Double<small>£70</small></span>
             <div class="stepper" data-min="0" data-max="10" data-plus="10">
-              <button type="button" class="stepper__btn" data-step="-1" aria-label="Fewer: Double mattress">−</button>
+              <button type="button" class="stepper__btn" data-step="-1" aria-label="Fewer: Double">−</button>
               <output class="stepper__val" aria-live="polite">0</output>
-              <button type="button" class="stepper__btn" data-step="1" aria-label="More: Double mattress">+</button>
+              <button type="button" class="stepper__btn" data-step="1" aria-label="More: Double">+</button>
               <input type="hidden" name="m_double" value="0">
             </div>
           </div>
           <div class="est-row">
-            <span class="est-row__label">King-size mattress<small>£90</small></span>
+            <span class="est-row__label">King-size<small>£90</small></span>
             <div class="stepper" data-min="0" data-max="10" data-plus="10">
-              <button type="button" class="stepper__btn" data-step="-1" aria-label="Fewer: King-size mattress">−</button>
+              <button type="button" class="stepper__btn" data-step="-1" aria-label="Fewer: King-size">−</button>
               <output class="stepper__val" aria-live="polite">0</output>
-              <button type="button" class="stepper__btn" data-step="1" aria-label="More: King-size mattress">+</button>
+              <button type="button" class="stepper__btn" data-step="1" aria-label="More: King-size">+</button>
               <input type="hidden" name="m_king" value="0">
             </div>
           </div>
+          <p class="est-group">Sofas</p>
+          <div class="est-row">
+            <span class="est-row__label">Armchair<small>£65</small></span>
+            <div class="stepper" data-min="0" data-max="10" data-plus="10">
+              <button type="button" class="stepper__btn" data-step="-1" aria-label="Fewer: Armchair">−</button>
+              <output class="stepper__val" aria-live="polite">0</output>
+              <button type="button" class="stepper__btn" data-step="1" aria-label="More: Armchair">+</button>
+              <input type="hidden" name="u_chair" value="0">
+            </div>
           </div>
-          <p class="est-min">Sofas, armchairs, rugs or curtains? Mention them on WhatsApp. £75 minimum booking.</p>
+          <div class="est-row">
+            <span class="est-row__label">2-seater<small>£75</small></span>
+            <div class="stepper" data-min="0" data-max="10" data-plus="10">
+              <button type="button" class="stepper__btn" data-step="-1" aria-label="Fewer: 2-seater">−</button>
+              <output class="stepper__val" aria-live="polite">0</output>
+              <button type="button" class="stepper__btn" data-step="1" aria-label="More: 2-seater">+</button>
+              <input type="hidden" name="u_2" value="0">
+            </div>
+          </div>
+          <div class="est-row">
+            <span class="est-row__label">3-seater<small>£95</small></span>
+            <div class="stepper" data-min="0" data-max="10" data-plus="10">
+              <button type="button" class="stepper__btn" data-step="-1" aria-label="Fewer: 3-seater">−</button>
+              <output class="stepper__val" aria-live="polite">0</output>
+              <button type="button" class="stepper__btn" data-step="1" aria-label="More: 3-seater">+</button>
+              <input type="hidden" name="u_3" value="0">
+            </div>
+          </div>
+          <div class="est-row">
+            <span class="est-row__label">4-seater<small>£135</small></span>
+            <div class="stepper" data-min="0" data-max="10" data-plus="10">
+              <button type="button" class="stepper__btn" data-step="-1" aria-label="Fewer: 4-seater">−</button>
+              <output class="stepper__val" aria-live="polite">0</output>
+              <button type="button" class="stepper__btn" data-step="1" aria-label="More: 4-seater">+</button>
+              <input type="hidden" name="u_4" value="0">
+            </div>
+          </div>
+          <p class="est-group">Rugs</p>
+          <div class="est-row">
+            <span class="est-row__label">Small rug<small>£35</small></span>
+            <div class="stepper" data-min="0" data-max="10" data-plus="10">
+              <button type="button" class="stepper__btn" data-step="-1" aria-label="Fewer: Small rug">−</button>
+              <output class="stepper__val" aria-live="polite">0</output>
+              <button type="button" class="stepper__btn" data-step="1" aria-label="More: Small rug">+</button>
+              <input type="hidden" name="r_small" value="0">
+            </div>
+          </div>
+          <div class="est-row">
+            <span class="est-row__label">Large rug<small>£55</small></span>
+            <div class="stepper" data-min="0" data-max="10" data-plus="10">
+              <button type="button" class="stepper__btn" data-step="-1" aria-label="Fewer: Large rug">−</button>
+              <output class="stepper__val" aria-live="polite">0</output>
+              <button type="button" class="stepper__btn" data-step="1" aria-label="More: Large rug">+</button>
+              <input type="hidden" name="r_large" value="0">
+            </div>
+          </div>
+          </div>
+          <p class="est-min">L-shaped sofa or curtains? Mention it on WhatsApp. £75 minimum booking.</p>
           </div>
           <fieldset class="est-field" id="est-addons">
             <legend>Add-ons</legend>

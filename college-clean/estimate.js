@@ -23,7 +23,13 @@
     { name: 'c_stairs', price: 45, one: 'staircase',          many: 'staircases' },
     { name: 'm_single', price: 55, one: 'single mattress',    many: 'single mattresses' },
     { name: 'm_double', price: 70, one: 'double mattress',    many: 'double mattresses' },
-    { name: 'm_king',   price: 90, one: 'king-size mattress', many: 'king-size mattresses' }
+    { name: 'm_king',   price: 90, one: 'king-size mattress', many: 'king-size mattresses' },
+    { name: 'u_chair',  price: 65, one: 'armchair',           many: 'armchairs' },
+    { name: 'u_2',      price: 75, one: '2-seater sofa',      many: '2-seater sofas' },
+    { name: 'u_3',      price: 95, one: '3-seater sofa',      many: '3-seater sofas' },
+    { name: 'u_4',      price: 135, one: '4-seater sofa',     many: '4-seater sofas' },
+    { name: 'r_small',  price: 35, one: 'small rug',          many: 'small rugs' },
+    { name: 'r_large',  price: 55, one: 'large rug',          many: 'large rugs' }
   ];
   var CARPET_MIN = 75;
 
