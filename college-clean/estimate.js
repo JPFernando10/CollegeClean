@@ -8,7 +8,7 @@
     london:   { 1: 245, 2: 295, 3: 345, 4: 395, 5: 445, 6: 495, 7: 545 },
     midlands: { 1: 235, 2: 285, 3: 335, 4: 385, 5: 435, 6: 485, 7: 525 }
   };
-  var AREA_NAMES = { london: 'London & Hertfordshire', midlands: 'Midlands & Cambridgeshire' };
+  var AREA_NAMES = { london: 'London, Herts & Cambridge', midlands: 'Peterborough & the Midlands' };
   var EXTRA_BATH = { london: 50, midlands: 45 };
   var WC = 25;
   var RANGE = 0.10; // top of the range is 10% above the base price
