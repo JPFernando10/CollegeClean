@@ -202,7 +202,7 @@
   scopeToggle.addEventListener('click', function () {
     scope.hidden = !scope.hidden;
     scopeToggle.setAttribute('aria-expanded', String(!scope.hidden));
-    scopeToggle.textContent = scope.hidden ? ' · See what’s included' : ' · Hide';
+    scopeToggle.textContent = scope.hidden ? 'See what’s included' : 'Hide what’s included';
   });
 
   var moreToggle = document.getElementById('est-more-toggle');
