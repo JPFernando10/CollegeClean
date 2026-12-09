@@ -13,7 +13,7 @@
   var AREA_NAMES = { london: 'London, Herts & Cambridge', midlands: 'Peterborough & the Midlands' };
   var AREA_SHORT = { london: 'London area', midlands: 'Midlands' };
   var EXTRA_BATH = { london: 50, midlands: 45 };
-  var WC = 25;
+  var WC = { london: 35, midlands: 25 };
   var RANGE = 0.10; // top of the range is 10% above the base price
 
   var CARPET_ITEMS = [
@@ -128,7 +128,7 @@
     r.baths = num('bath_count') || 1;
     r.wcs = num('wc_count');
     if (svc === 'builders' || r.beds === '8+') { r.quoted = true; return r; }
-    r.low = PRICES[r.area][r.beds] + (r.baths - 1) * EXTRA_BATH[r.area] + r.wcs * WC;
+    r.low = PRICES[r.area][r.beds] + (r.baths - 1) * EXTRA_BATH[r.area] + r.wcs * WC[r.area];
     r.addon = [];
     if (checked('carpets')) {
       ADDON_CARPETS.forEach(function (it) {
