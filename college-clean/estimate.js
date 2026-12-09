@@ -7,7 +7,7 @@
   var WA_NUMBER = '447410701654';
 
   var PRICES = {
-    london:   { 1: 245, 2: 295, 3: 345, 4: 395, 5: 445, 6: 495, 7: 545 },
+    london:   { 1: 245, 2: 305, 3: 365, 4: 415, 5: 475, 6: 525, 7: 575 },
     midlands: { 1: 235, 2: 285, 3: 335, 4: 385, 5: 435, 6: 485, 7: 525 }
   };
   var AREA_NAMES = { london: 'London, Herts & Cambridge', midlands: 'Peterborough & the Midlands' };
